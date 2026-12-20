@@ -1,0 +1,37 @@
+version: 2
+sources:
+- name: raw_accounting
+  tables:
+  - name: accounts
+  - name: general_ledger
+  - name: monthly_budgets
+  - name: operating_expenses
+  - name: properties
+  - name: property_revenue
+- name: raw_crm
+  tables:
+  - name: classifications
+  - name: commitments
+  - name: contacts
+  - name: investors
+  - name: opportunities
+- name: raw_fund_administration
+  tables:
+  - name: capital_calls
+  - name: commitments
+  - name: contributions
+  - name: distributions
+  - name: funds
+  - name: investors
+  - name: ownership
+  - name: properties
+- name: raw_property_management
+  tables:
+  - name: addresses
+  - name: asset_managers
+  - name: markets
+  - name: occupancy
+  - name: properties
+- name: raw_reference
+  tables:
+  - name: crosswalk

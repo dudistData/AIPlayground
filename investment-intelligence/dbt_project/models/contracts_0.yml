@@ -1,0 +1,107 @@
+version: 2
+models:
+- name: bridge_fund_property
+  description: One row per fund_property_key. See docs/data_model.md.
+  columns:
+  - name: fund_property_key
+    data_tests:
+    - not_null
+    - unique
+  - name: property_key
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_property')
+          field: property_key
+  - name: fund_key
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_fund')
+          field: fund_key
+  - name: start_date
+    data_tests:
+    - not_null
+  - name: end_date
+    data_tests:
+    - not_null
+  - name: ownership_pct
+    data_tests:
+    - not_null
+- name: dim_account
+  description: One row per account_key. See docs/data_model.md.
+  columns:
+  - name: account_key
+    data_tests:
+    - not_null
+    - unique
+  - name: account_code
+    data_tests:
+    - not_null
+  - name: account_name
+    data_tests:
+    - not_null
+  - name: category
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - revenue
+          - opex
+          - capex
+          - financing
+          - other
+- name: dim_asset_manager
+  description: One row per asset_manager_key. See docs/data_model.md.
+  columns:
+  - name: asset_manager_key
+    data_tests:
+    - not_null
+    - unique
+  - name: manager_id
+    data_tests:
+    - not_null
+  - name: manager_name
+    data_tests:
+    - not_null
+- name: dim_date
+  description: One row per date_key. See docs/data_model.md.
+  columns:
+  - name: date_key
+    data_tests:
+    - not_null
+    - unique
+  - name: calendar_date
+    data_tests:
+    - not_null
+  - name: calendar_year
+    data_tests:
+    - not_null
+  - name: calendar_month
+    data_tests:
+    - not_null
+  - name: month_end
+    data_tests:
+    - not_null
+- name: dim_fund
+  description: One row per fund_key. See docs/data_model.md.
+  columns:
+  - name: fund_key
+    data_tests:
+    - not_null
+    - unique
+  - name: fund_id
+    data_tests:
+    - not_null
+  - name: fund_name
+    data_tests:
+    - not_null
+  - name: strategy
+    data_tests:
+    - not_null
+  - name: vintage
+    data_tests:
+    - not_null

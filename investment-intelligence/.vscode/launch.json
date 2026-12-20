@@ -1,0 +1,38 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "debugpy",
+      "request": "launch",
+      "name": "generate-data",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "module": "investment_intelligence.synthetic_data",
+      "env": {
+        "PATH": "${workspaceFolder}\\.venv\\Scripts;${env:PATH}"
+      }
+    },
+    {
+      "type": "debugpy",
+      "request": "launch",
+      "name": "ingest-data",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "module": "investment_intelligence.ingestion",
+      "env": {
+        "PATH": "${workspaceFolder}\\.venv\\Scripts;${env:PATH}"
+      }
+    },
+    {
+      "type": "debugpy",
+      "request": "launch",
+      "name": "phase1",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "module": "investment_intelligence.pipeline",
+      "env": {
+        "PATH": "${workspaceFolder}\\.venv\\Scripts;${env:PATH}"
+      }
+    }
+  ]
+}

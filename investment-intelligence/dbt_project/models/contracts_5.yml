@@ -1,0 +1,162 @@
+version: 2
+models:
+- name: dim_investor
+  description: One row per investor_key. See docs/data_model.md.
+  columns:
+  - name: investor_key
+    data_tests:
+    - not_null
+    - unique
+  - name: investor_id
+    data_tests:
+    - not_null
+  - name: legal_name
+    data_tests:
+    - not_null
+  - name: investor_name
+    data_tests:
+    - not_null
+  - name: classification
+    data_tests:
+    - not_null
+- name: dim_market
+  description: One row per market_key. See docs/data_model.md.
+  columns:
+  - name: market_key
+    data_tests:
+    - not_null
+    - unique
+  - name: market_id
+    data_tests:
+    - not_null
+  - name: market_name
+    data_tests:
+    - not_null
+  - name: state_code
+    data_tests:
+    - not_null
+- name: dim_property
+  description: One row per property_key. See docs/data_model.md.
+  columns:
+  - name: property_key
+    data_tests:
+    - not_null
+    - unique
+  - name: property_id
+    data_tests:
+    - not_null
+  - name: property_name
+    data_tests:
+    - not_null
+  - name: street
+    data_tests:
+    - not_null
+  - name: market_key
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_market')
+          field: market_key
+  - name: asset_manager_key
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_asset_manager')
+          field: asset_manager_key
+  - name: units
+    data_tests:
+    - not_null
+- name: fact_capital_call
+  description: One row per call_line_key. See docs/data_model.md.
+  columns:
+  - name: call_line_key
+    data_tests:
+    - not_null
+    - unique
+  - name: line_id
+    data_tests:
+    - not_null
+  - name: commitment_key
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('fact_investor_commitment')
+          field: commitment_key
+  - name: investor_key
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_investor')
+          field: investor_key
+  - name: fund_key
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_fund')
+          field: fund_key
+  - name: call_date_key
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_date')
+          field: date_key
+  - name: due_date_key
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_date')
+          field: date_key
+  - name: amount
+    data_tests:
+    - not_null
+- name: fact_fundraising_opportunity
+  description: One row per opportunity_key. See docs/data_model.md.
+  columns:
+  - name: opportunity_key
+    data_tests:
+    - not_null
+    - unique
+  - name: opportunity_id
+    data_tests:
+    - not_null
+  - name: investor_key
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_investor')
+          field: investor_key
+  - name: fund_key
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_fund')
+          field: fund_key
+  - name: close_date_key
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_date')
+          field: date_key
+  - name: stage
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - Won
+          - Lost
+          - Negotiation
+          - Diligence
+  - name: amount
+    data_tests:
+    - not_null

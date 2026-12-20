@@ -1,0 +1,10 @@
+name: investment
+version: 1.0.0
+profile: investment
+models:
+  investment:
+    staging: {+schema: staging, +materialized: view}
+    intermediate: {+schema: intermediate, +materialized: table}
+    core: {+schema: core, +materialized: table}
+    marts: {+schema: mart, +materialized: table}
+    audit: {+schema: audit, +materialized: table}

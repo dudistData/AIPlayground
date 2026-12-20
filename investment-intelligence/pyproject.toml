@@ -1,0 +1,14 @@
+[project]
+name="investment-intelligence"
+version="0.1.0"
+requires-python=">=3.11,<3.12"
+dependencies=["duckdb>=1.2,<1.5","dbt-duckdb>=1.9,<1.11","dbt-core>=1.9,<1.11","faker","pyyaml"]
+[dependency-groups]
+dev=["pytest","ruff"]
+[build-system]
+requires=["hatchling"]
+build-backend="hatchling.build"
+[project.scripts]
+generate-data="investment_intelligence.synthetic_data:generate"
+ingest-data="investment_intelligence.ingestion:ingest"
+phase1="investment_intelligence.pipeline:main"

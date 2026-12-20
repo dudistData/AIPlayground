@@ -1,0 +1,232 @@
+version: 2
+models:
+- name: fact_general_ledger
+  description: One row per transaction_key. See docs/data_model.md.
+  columns:
+  - name: transaction_key
+    data_tests:
+    - not_null
+    - unique
+  - name: transaction_id
+    data_tests:
+    - not_null
+  - name: property_key
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_property')
+          field: property_key
+  - name: account_key
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_account')
+          field: account_key
+  - name: posting_date_key
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_date')
+          field: date_key
+  - name: debit
+    data_tests:
+    - not_null
+  - name: credit
+    data_tests:
+    - not_null
+  - name: amount
+    data_tests:
+    - not_null
+- name: fact_investor_commitment
+  description: One row per commitment_key. See docs/data_model.md.
+  columns:
+  - name: commitment_key
+    data_tests:
+    - not_null
+    - unique
+  - name: commitment_id
+    data_tests:
+    - not_null
+  - name: investor_key
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_investor')
+          field: investor_key
+  - name: fund_key
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_fund')
+          field: fund_key
+  - name: commitment_date_key
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_date')
+          field: date_key
+  - name: amount
+    data_tests:
+    - not_null
+- name: fact_investor_contribution
+  description: One row per contribution_key. See docs/data_model.md.
+  columns:
+  - name: contribution_key
+    data_tests:
+    - not_null
+    - unique
+  - name: payment_id
+    data_tests:
+    - not_null
+  - name: call_line_key
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('fact_capital_call')
+          field: call_line_key
+  - name: commitment_key
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('fact_investor_commitment')
+          field: commitment_key
+  - name: investor_key
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_investor')
+          field: investor_key
+  - name: fund_key
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_fund')
+          field: fund_key
+  - name: payment_date_key
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_date')
+          field: date_key
+  - name: amount
+    data_tests:
+    - not_null
+- name: fact_investor_distribution
+  description: One row per distribution_key. See docs/data_model.md.
+  columns:
+  - name: distribution_key
+    data_tests:
+    - not_null
+    - unique
+  - name: distribution_id
+    data_tests:
+    - not_null
+  - name: commitment_key
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('fact_investor_commitment')
+          field: commitment_key
+  - name: investor_key
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_investor')
+          field: investor_key
+  - name: fund_key
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_fund')
+          field: fund_key
+  - name: distribution_date_key
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_date')
+          field: date_key
+  - name: amount
+    data_tests:
+    - not_null
+- name: fact_property_monthly
+  description: One row per property_month_key. See docs/data_model.md.
+  columns:
+  - name: property_month_key
+    data_tests:
+    - not_null
+    - unique
+  - name: property_key
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_property')
+          field: property_key
+  - name: fund_key
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_fund')
+          field: fund_key
+  - name: reporting_date_key
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_date')
+          field: date_key
+  - name: period
+    data_tests:
+    - not_null
+  - name: operating_revenue
+    data_tests:
+    - not_null
+  - name: operating_expenses
+    data_tests:
+    - not_null
+  - name: noi
+    data_tests:
+    - not_null
+  - name: budgeted_revenue
+    data_tests:
+    - not_null
+  - name: budgeted_operating_expenses
+    data_tests:
+    - not_null
+  - name: budgeted_noi
+    data_tests:
+    - not_null
+  - name: noi_variance
+    data_tests:
+    - not_null
+  - name: capital_expenditures
+    data_tests:
+    - not_null
+  - name: financing_expenses
+    data_tests:
+    - not_null
+  - name: other_expenses
+    data_tests:
+    - not_null
+  - name: occupied_units
+    data_tests:
+    - not_null
+  - name: rentable_units
+    data_tests:
+    - not_null

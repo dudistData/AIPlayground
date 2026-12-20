@@ -1,0 +1,267 @@
+version: 2
+models:
+- name: mart_fund_performance
+  description: One row per fund_key, period. See docs/data_model.md.
+  columns:
+  - name: fund_key
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_fund')
+          field: fund_key
+  - name: fund_name
+    data_tests:
+    - not_null
+  - name: period
+    data_tests:
+    - not_null
+  - name: operating_revenue
+    data_tests:
+    - not_null
+  - name: operating_expenses
+    data_tests:
+    - not_null
+  - name: noi
+    data_tests:
+    - not_null
+  - name: budgeted_revenue
+    data_tests:
+    - not_null
+  - name: budgeted_operating_expenses
+    data_tests:
+    - not_null
+  - name: budgeted_noi
+    data_tests:
+    - not_null
+  - name: noi_variance
+    data_tests:
+    - not_null
+  - name: capital_expenditures
+    data_tests:
+    - not_null
+  - name: financing_expenses
+    data_tests:
+    - not_null
+  - name: other_expenses
+    data_tests:
+    - not_null
+  - name: occupied_units
+    data_tests:
+    - not_null
+  - name: rentable_units
+    data_tests:
+    - not_null
+- name: mart_fundraising_pipeline
+  description: One row per opportunity_key. See docs/data_model.md.
+  columns:
+  - name: opportunity_key
+    data_tests:
+    - not_null
+    - unique
+  - name: opportunity_id
+    data_tests:
+    - not_null
+  - name: investor_key
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_investor')
+          field: investor_key
+  - name: fund_key
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_fund')
+          field: fund_key
+  - name: close_date_key
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_date')
+          field: date_key
+  - name: stage
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - Won
+          - Lost
+          - Negotiation
+          - Diligence
+  - name: amount
+    data_tests:
+    - not_null
+  - name: legal_name
+    data_tests:
+    - not_null
+  - name: fund_name
+    data_tests:
+    - not_null
+- name: mart_investor_commitments
+  description: One row per investor_key, fund_key. See docs/data_model.md.
+  columns:
+  - name: investor_key
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_investor')
+          field: investor_key
+  - name: fund_key
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_fund')
+          field: fund_key
+  - name: legal_name
+    data_tests:
+    - not_null
+  - name: fund_name
+    data_tests:
+    - not_null
+  - name: committed
+    data_tests:
+    - not_null
+  - name: called
+    data_tests:
+    - not_null
+  - name: contributed
+    data_tests:
+    - not_null
+  - name: distributed
+    data_tests:
+    - not_null
+- name: mart_portfolio_overview
+  description: One row per period. See docs/data_model.md.
+  columns:
+  - name: period
+    data_tests:
+    - not_null
+    - unique
+  - name: operating_revenue
+    data_tests:
+    - not_null
+  - name: operating_expenses
+    data_tests:
+    - not_null
+  - name: noi
+    data_tests:
+    - not_null
+  - name: budgeted_revenue
+    data_tests:
+    - not_null
+  - name: budgeted_operating_expenses
+    data_tests:
+    - not_null
+  - name: budgeted_noi
+    data_tests:
+    - not_null
+  - name: noi_variance
+    data_tests:
+    - not_null
+  - name: capital_expenditures
+    data_tests:
+    - not_null
+  - name: financing_expenses
+    data_tests:
+    - not_null
+  - name: other_expenses
+    data_tests:
+    - not_null
+  - name: occupied_units
+    data_tests:
+    - not_null
+  - name: rentable_units
+    data_tests:
+    - not_null
+  - name: occupancy
+    data_tests:
+    - not_null
+- name: mart_property_performance
+  description: One row per property_month_key. See docs/data_model.md.
+  columns:
+  - name: property_month_key
+    data_tests:
+    - not_null
+    - unique
+  - name: property_key
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_property')
+          field: property_key
+  - name: fund_key
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_fund')
+          field: fund_key
+  - name: reporting_date_key
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_date')
+          field: date_key
+  - name: period
+    data_tests:
+    - not_null
+  - name: operating_revenue
+    data_tests:
+    - not_null
+  - name: operating_expenses
+    data_tests:
+    - not_null
+  - name: noi
+    data_tests:
+    - not_null
+  - name: budgeted_revenue
+    data_tests:
+    - not_null
+  - name: budgeted_operating_expenses
+    data_tests:
+    - not_null
+  - name: budgeted_noi
+    data_tests:
+    - not_null
+  - name: noi_variance
+    data_tests:
+    - not_null
+  - name: capital_expenditures
+    data_tests:
+    - not_null
+  - name: financing_expenses
+    data_tests:
+    - not_null
+  - name: other_expenses
+    data_tests:
+    - not_null
+  - name: occupied_units
+    data_tests:
+    - not_null
+  - name: rentable_units
+    data_tests:
+    - not_null
+  - name: property_id
+    data_tests:
+    - not_null
+  - name: property_name
+    data_tests:
+    - not_null
+  - name: market_name
+    data_tests:
+    - not_null
+  - name: manager_name
+    data_tests:
+    - not_null
+  - name: fund_name
+    data_tests:
+    - not_null

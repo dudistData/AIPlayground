@@ -1,0 +1,10 @@
+investment:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: data/warehouse/investment_intelligence.duckdb
+      schema: staging
+      threads: 4
+      settings:
+        threads: 4
